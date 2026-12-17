@@ -1,0 +1,9 @@
+{
+  "frontend_direct_http_login_status": 200,
+  "frontend_secure_cookie": true,
+  "frontend_hsts": "max-age=31536000",
+  "backend_direct_http_login_status": 200,
+  "backend_secure_cookie": true,
+  "frontend_http_config_rejected": true,
+  "backend_http_config_rejected": true
+}

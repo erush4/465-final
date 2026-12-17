@@ -1,0 +1,37 @@
+services:
+  backend:
+    environment:
+      APP_ORIGIN: http://localhost:14000
+  frontend:
+    environment:
+      APP_ORIGIN: http://localhost:14000
+  gateway:
+    ports: !reset []
+  mailer:
+    environment:
+      APP_ORIGIN: http://localhost:14000
+  mailpit:
+    ports: !reset []
+  caddy:
+    build:
+      context: .
+      dockerfile: deploy/caddy.Dockerfile
+    environment:
+      DOMAIN: http://localhost:14000
+      ACME_EMAIL: load@example.test
+    ports:
+      - "127.0.0.1:14000:14000"
+    volumes:
+      - gateway_socket:/run/margin-edge:ro
+    depends_on:
+      gateway:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /data:size=16m,mode=1777
+      - /config:size=16m,mode=1777
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    pids_limit: 64

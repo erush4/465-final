@@ -1,0 +1,24 @@
+# Disposable review override; use only with compose.yaml and tests/compose.load.yaml.
+services:
+  backend:
+    environment:
+      APP_ENV: production
+      APP_ORIGIN: https://localhost:14443
+      SMTP_TLS: starttls
+      MAIL_FROM: noreply@example.com
+  frontend:
+    environment:
+      APP_ENV: production
+      APP_ORIGIN: https://localhost:14443
+  mailer:
+    environment:
+      APP_ENV: production
+      APP_ORIGIN: https://localhost:14443
+      SMTP_TLS: starttls
+      MAIL_FROM: noreply@example.com
+  caddy:
+    environment:
+      DOMAIN: https://localhost:14443
+    ports: !override
+      - "127.0.0.1:14443:14443"
+    mem_limit: 256m

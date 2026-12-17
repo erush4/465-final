@@ -1,0 +1,121 @@
+{
+  "global_connection_limit": {
+    "single_source_9": {
+      "early": [
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "HTTP/1.1 429 Too Many Requests"
+      ],
+      "completed": [
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST"
+      ]
+    },
+    "five_sources_32": {
+      "early": [
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body"
+      ],
+      "completed": [
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST"
+      ]
+    }
+  },
+  "shared_auth_budget": {
+    "owner_before": 200,
+    "anonymous_statuses": {
+      "404": 46,
+      "429": 34
+    },
+    "owner_during_statuses": {
+      "200": 1,
+      "429": 9
+    },
+    "owner_logout_during": 429,
+    "owner_shelf_during": 200,
+    "owner_after": 200,
+    "owner_logout_after": 200
+  },
+  "stale_upstream": {
+    "old_ip": "172.20.0.4",
+    "new_ip": "172.20.0.240",
+    "public_after_ip_change": 504,
+    "direct_frontend": 200,
+    "gateway_health": 200,
+    "public_after_reload": 200
+  },
+  "completed": true
+}

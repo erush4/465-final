@@ -1,0 +1,151 @@
+{
+  "limits": {
+    "load_requests": 720,
+    "load_workers": 12,
+    "scheduled_rps": 40,
+    "legitimate_probes": 100,
+    "legitimate_probe_interval_seconds": 0.25,
+    "request_timeout_seconds": 5
+  },
+  "phases": {
+    "invalid_tokens": {
+      "requests": 240,
+      "statuses": {
+        "400": 20,
+        "429": 220
+      },
+      "p50_ms": 1.62,
+      "p95_ms": 21.37,
+      "max_ms": 35.08,
+      "duration_seconds": 5.98
+    },
+    "login": {
+      "requests": 240,
+      "statuses": {
+        "429": 228,
+        "401": 12
+      },
+      "p50_ms": 1.76,
+      "p95_ms": 86.36,
+      "max_ms": 105.62,
+      "duration_seconds": 5.98
+    },
+    "authenticated_reads": {
+      "requests": 240,
+      "statuses": {
+        "200": 150,
+        "429": 90
+      },
+      "p50_ms": 4.64,
+      "p95_ms": 6.81,
+      "max_ms": 8.65,
+      "duration_seconds": 5.98
+    }
+  },
+  "resource_samples": [
+    [
+      "margin-load-backend-1|2.08%|82.98MiB / 512MiB",
+      "margin-load-caddy-1|3.48%|14.88MiB / 64MiB",
+      "margin-load-frontend-1|1.19%|66.87MiB / 256MiB",
+      "margin-load-gateway-1|0.74%|2.523MiB / 64MiB",
+      "margin-load-mailer-1|0.10%|25.11MiB / 512MiB",
+      "margin-load-mailpit-1|0.00%|10.88MiB / 128MiB"
+    ],
+    [
+      "margin-load-backend-1|2.13%|83MiB / 512MiB",
+      "margin-load-caddy-1|3.07%|18.1MiB / 64MiB",
+      "margin-load-frontend-1|1.14%|66.88MiB / 256MiB",
+      "margin-load-gateway-1|0.75%|2.535MiB / 64MiB",
+      "margin-load-mailer-1|0.15%|25.11MiB / 512MiB",
+      "margin-load-mailpit-1|0.00%|10.88MiB / 128MiB"
+    ],
+    [
+      "margin-load-backend-1|16.44%|115.2MiB / 512MiB",
+      "margin-load-caddy-1|3.11%|18.71MiB / 64MiB",
+      "margin-load-frontend-1|1.37%|66.89MiB / 256MiB",
+      "margin-load-gateway-1|0.84%|2.535MiB / 64MiB",
+      "margin-load-mailer-1|0.16%|25.11MiB / 512MiB",
+      "margin-load-mailpit-1|0.00%|10.88MiB / 128MiB"
+    ],
+    [
+      "margin-load-backend-1|7.64%|83MiB / 512MiB",
+      "margin-load-caddy-1|3.49%|18.58MiB / 64MiB",
+      "margin-load-frontend-1|6.08%|66.94MiB / 256MiB",
+      "margin-load-gateway-1|1.02%|2.52MiB / 64MiB",
+      "margin-load-mailer-1|0.15%|25.11MiB / 512MiB",
+      "margin-load-mailpit-1|3.54%|10.88MiB / 128MiB"
+    ],
+    [
+      "margin-load-backend-1|5.20%|83.23MiB / 512MiB",
+      "margin-load-caddy-1|2.60%|18.57MiB / 64MiB",
+      "margin-load-frontend-1|3.96%|66.96MiB / 256MiB",
+      "margin-load-gateway-1|0.94%|2.52MiB / 64MiB",
+      "margin-load-mailer-1|0.17%|25.14MiB / 512MiB",
+      "margin-load-mailpit-1|0.00%|10.88MiB / 128MiB"
+    ],
+    [
+      "margin-load-backend-1|1.49%|83.25MiB / 512MiB",
+      "margin-load-caddy-1|0.00%|18.56MiB / 64MiB",
+      "margin-load-frontend-1|0.84%|66.97MiB / 256MiB",
+      "margin-load-gateway-1|0.15%|2.52MiB / 64MiB",
+      "margin-load-mailer-1|0.17%|25.11MiB / 512MiB",
+      "margin-load-mailpit-1|0.00%|10.88MiB / 128MiB"
+    ],
+    [
+      "margin-load-backend-1|1.59%|69.5MiB / 512MiB",
+      "margin-load-caddy-1|0.00%|18.55MiB / 64MiB",
+      "margin-load-frontend-1|0.03%|66.96MiB / 256MiB",
+      "margin-load-gateway-1|0.00%|2.516MiB / 64MiB",
+      "margin-load-mailer-1|0.11%|25.11MiB / 512MiB",
+      "margin-load-mailpit-1|0.00%|10.88MiB / 128MiB"
+    ]
+  ],
+  "before": [
+    "/margin-load-backend-1 0 false true",
+    "/margin-load-caddy-1 0 false true",
+    "/margin-load-frontend-1 0 false true",
+    "/margin-load-gateway-1 0 false true",
+    "/margin-load-mailer-1 0 false true",
+    "/margin-load-mailpit-1 0 false true"
+  ],
+  "baseline": {
+    "requests": 10,
+    "statuses": {
+      "200": 10
+    },
+    "p50_ms": 2.46,
+    "p95_ms": 19.83,
+    "max_ms": 19.83
+  },
+  "recovery": {
+    "requests": 10,
+    "statuses": {
+      "200": 10
+    },
+    "p50_ms": 2.95,
+    "p95_ms": 4.03,
+    "max_ms": 4.03
+  },
+  "recovery_login": {
+    "status": 200,
+    "ms": 112.34
+  },
+  "legitimate_shelf": {
+    "requests": 100,
+    "statuses": {
+      "200": 100
+    },
+    "p50_ms": 4.49,
+    "p95_ms": 6.4,
+    "max_ms": 16.35
+  },
+  "after": [
+    "/margin-load-backend-1 0 false true",
+    "/margin-load-caddy-1 0 false true",
+    "/margin-load-frontend-1 0 false true",
+    "/margin-load-gateway-1 0 false true",
+    "/margin-load-mailer-1 0 false true",
+    "/margin-load-mailpit-1 0 false true"
+  ],
+  "passed": true
+}

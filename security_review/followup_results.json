@@ -1,0 +1,228 @@
+{
+  "checks": 54,
+  "observations": [
+    {
+      "check": "anonymous shelf rejected over HTTP",
+      "observed": 401
+    },
+    {
+      "check": "file/proxy rejection /.env",
+      "observed": 404
+    },
+    {
+      "check": "file/proxy rejection /backend/server.py",
+      "observed": 404
+    },
+    {
+      "check": "file/proxy rejection /%2e%2e/backend/server.py",
+      "observed": 404
+    },
+    {
+      "check": "file/proxy rejection /api/http://example.com",
+      "observed": 404
+    },
+    {
+      "check": "HTTP login",
+      "observed": 200
+    },
+    {
+      "check": "HTTP session HttpOnly",
+      "observed": true
+    },
+    {
+      "check": "missing Origin rejected",
+      "observed": 403
+    },
+    {
+      "check": "missing CSRF rejected",
+      "observed": 403
+    },
+    {
+      "check": "SQL/HTML-shaped title stored as data",
+      "observed": 201
+    },
+    {
+      "check": "stored title round trip",
+      "observed": "<img src=x onerror=alert(1)>' OR 1=1--"
+    },
+    {
+      "check": "oversized ID PATCH 9223372036854775808",
+      "observed": 404
+    },
+    {
+      "check": "oversized ID PATCH 18446744073709551616",
+      "observed": 404
+    },
+    {
+      "check": "oversized ID DELETE 9223372036854775808",
+      "observed": 404
+    },
+    {
+      "check": "oversized ID DELETE 18446744073709551616",
+      "observed": 404
+    },
+    {
+      "check": "other account login",
+      "observed": 200
+    },
+    {
+      "check": "other account shelf empty",
+      "observed": []
+    },
+    {
+      "check": "cross-account delete",
+      "observed": 404
+    },
+    {
+      "check": "ordinary user admin rejected",
+      "observed": 403
+    },
+    {
+      "check": "frontend overwrites spoofed source 1",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 2",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 3",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 4",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 5",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 6",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 7",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 8",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 9",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 10",
+      "observed": 401
+    },
+    {
+      "check": "frontend overwrites spoofed source 11",
+      "observed": 429
+    },
+    {
+      "check": "surrogate username HTTP status",
+      "observed": 500
+    },
+    {
+      "check": "surrogate username generic response",
+      "observed": {
+        "error": "Internal Server Error"
+      }
+    },
+    {
+      "check": "surrogate password HTTP status",
+      "observed": 500
+    },
+    {
+      "check": "surrogate password generic response",
+      "observed": {
+        "error": "Internal Server Error"
+      }
+    },
+    {
+      "check": "nested JSON under 8KiB rejected",
+      "observed": 400
+    },
+    {
+      "check": "health survives malformed input",
+      "observed": 200
+    },
+    {
+      "check": "source A bad password 1",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 2",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 3",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 4",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 5",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 6",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 7",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 8",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 9",
+      "observed": 401
+    },
+    {
+      "check": "source A bad password 10",
+      "observed": 401
+    },
+    {
+      "check": "source A exhausted",
+      "observed": 429
+    },
+    {
+      "check": "source B gets another password guess",
+      "observed": 401
+    },
+    {
+      "check": "source B correct password still works",
+      "observed": 200
+    },
+    {
+      "check": "request recovery",
+      "observed": 202
+    },
+    {
+      "check": "resend after exhausted retries",
+      "observed": 202
+    },
+    {
+      "check": "resend leaves failed delivery unchanged",
+      "observed": [
+        8,
+        true
+      ]
+    },
+    {
+      "check": "worker cannot deliver exhausted item",
+      "observed": false
+    },
+    {
+      "check": "original recovery token remains usable",
+      "observed": 200
+    }
+  ]
+}

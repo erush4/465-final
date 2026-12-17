@@ -1,0 +1,112 @@
+services:
+  backend:
+    build: .
+    command: ["gunicorn", "--bind=0.0.0.0:8000", "--workers=2", "--threads=2", "--timeout=30", "--worker-tmp-dir=/tmp", "--access-logfile=-", "backend.server:create_app()"]
+    environment:
+      DATABASE_PATH: /data/books.db
+      APP_ORIGIN: http://localhost:3000
+      SMTP_HOST: mailpit
+    volumes:
+      - books:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  frontend:
+    build: .
+    environment:
+      TRUST_GATEWAY: "1"
+      API_URL: http://backend:8000
+      APP_ORIGIN: http://localhost:3000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,os; r=urllib.request.Request('http://localhost:3000/api/health',headers={'Host':__import__('urllib.parse',fromlist=['urlsplit']).urlsplit(os.environ['APP_ORIGIN']).netloc}); urllib.request.urlopen(r,timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+  gateway:
+    build:
+      context: .
+      dockerfile: deploy/gateway.Dockerfile
+    ports:
+      - "127.0.0.1:3000:8080"
+    volumes:
+      - gateway_socket:/run/margin-edge
+    depends_on:
+      frontend:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cap_add: [CHOWN, SETUID, SETGID]
+    mem_limit: 64m
+    pids_limit: 32
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/gateway-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  mailer:
+    extends:
+      service: backend
+    command: ["python", "-m", "backend.mailer"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; import time; assert time.time()-Path('/tmp/margin-mailer-heartbeat').stat().st_mtime<60"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+    environment:
+      MP_MAX_MESSAGES: 500
+    restart: unless-stopped
+    mem_limit: 128m
+    pids_limit: 128
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+volumes:
+  books:
+  gateway_socket:

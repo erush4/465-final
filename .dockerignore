@@ -1,0 +1,14 @@
+*
+!requirements.txt
+!backend/
+!backend/*.py
+!frontend/
+!frontend/*.py
+!frontend/public/
+!frontend/public/*
+
+!deploy/
+!deploy/gateway.Dockerfile
+!deploy/gateway.conf
+!deploy/caddy.Dockerfile
+!deploy/Caddyfile

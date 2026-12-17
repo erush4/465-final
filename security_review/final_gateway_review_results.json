@@ -1,0 +1,141 @@
+{
+  "gateway_sha256": "6f0b06df5ff5f5ffa96de805d57121ede4bd0a408f1a3bcb4903ba335570b1b8",
+  "https_access_controls": {
+    "anonymous_books": 401,
+    "alice_books": {
+      "status": 200,
+      "body": [
+        {
+          "author": "Test",
+          "id": 1,
+          "status": "Reading",
+          "title": "Private fixture"
+        }
+      ]
+    },
+    "bob_books": {
+      "status": 200,
+      "body": []
+    },
+    "bob_delete_alice_book": 404,
+    "ordinary_admin": 403,
+    "foreign_origin": 403,
+    "bad_csrf": 403
+  },
+  "public_forwarded_header_rotation": {
+    "200": 11,
+    "429": 19
+  },
+  "route_method_variants": [
+    {
+      "variant": "canonical",
+      "statuses": {
+        "400": 9,
+        "429": 7
+      },
+      "backend_email_validation": 9
+    },
+    {
+      "variant": "encoded_letter",
+      "statuses": {
+        "400": 9,
+        "429": 7
+      },
+      "backend_email_validation": 9
+    },
+    {
+      "variant": "encoded_slash",
+      "statuses": {
+        "400": 9,
+        "429": 7
+      },
+      "backend_email_validation": 9
+    },
+    {
+      "variant": "extra_slash",
+      "statuses": {
+        "308": 9,
+        "429": 7
+      },
+      "backend_email_validation": 0
+    },
+    {
+      "variant": "dot_segment",
+      "statuses": {
+        "404": 9,
+        "429": 7
+      },
+      "backend_email_validation": 0
+    },
+    {
+      "variant": "query",
+      "statuses": {
+        "400": 9,
+        "429": 7
+      },
+      "backend_email_validation": 9
+    },
+    {
+      "variant": "double_encoded_letter",
+      "statuses": {
+        "404": 16
+      },
+      "backend_email_validation": 0
+    },
+    {
+      "variant": "trailing_slash",
+      "statuses": {
+        "404": 16
+      },
+      "backend_email_validation": 0
+    },
+    {
+      "variant": "lowercase_method",
+      "statuses": {
+        "400": 16
+      },
+      "backend_email_validation": 0
+    },
+    {
+      "variant": "mixedcase_method",
+      "statuses": {
+        "400": 16
+      },
+      "backend_email_validation": 0
+    }
+  ],
+  "general_rate_policy": {
+    "known": {
+      "200": 38,
+      "429": 42
+    },
+    "unknown_auth": {
+      "404": 80
+    }
+  },
+  "public_https_general_rate_policy": {
+    "known": {
+      "200": 47,
+      "429": 33
+    },
+    "unknown_auth": {
+      "404": 80
+    }
+  },
+  "dns_disappearance": {
+    "old_ip": "172.20.0.4",
+    "new_ip": "172.20.0.240",
+    "outage_status": 502,
+    "recovery_statuses": [
+      502,
+      502,
+      502,
+      502,
+      200
+    ],
+    "recovery_seconds": 1.043,
+    "gateway_restarts_before": "0",
+    "gateway_restarts_after": "0"
+  },
+  "completed": true
+}

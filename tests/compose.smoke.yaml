@@ -1,0 +1,17 @@
+services:
+  backend:
+    environment:
+      APP_ORIGIN: http://localhost:13000
+  frontend:
+    environment:
+      APP_ORIGIN: http://localhost:13000
+  gateway:
+    ports: !override
+      - "127.0.0.1:13000:8080"
+  mailer:
+    environment:
+      APP_ORIGIN: http://localhost:13000
+  mailpit:
+    ports: !override
+      - "127.0.0.1:18025:8025"
+      - "127.0.0.1:11025:1025"

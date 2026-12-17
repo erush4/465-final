@@ -1,0 +1,28 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s security_review -v
+      - run: pip-audit -r requirements.txt
+      - run: docker compose config --quiet
+      - run: docker compose -f compose.production.yaml config --quiet
+        env:
+          DOMAIN: books.example.com
+          ACME_EMAIL: ops@example.com
+          SMTP_HOST: smtp.example.com
+          MAIL_FROM: noreply@example.com
+      - run: python tests/smoke.py
+      - run: python tests/gateway_regressions.py
+      - run: docker build -f deploy/caddy.Dockerfile -t margin-caddy-check .
+      - run: docker run --rm -e DOMAIN=books.example.com -e ACME_EMAIL=ops@example.com margin-caddy-check caddy validate --config /etc/caddy/Caddyfile

@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "global_connection_limit": {
+    "single_source_9": {
+      "early": [
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "HTTP/1.1 429 Too Many Requests"
+      ],
+      "completed": [
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST"
+      ]
+    },
+    "five_sources_32": {
+      "early": [
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "waiting-for-body",
+        "HTTP/1.1 429 Too Many Requests",
+        "HTTP/1.1 429 Too Many Requests",
+        "HTTP/1.1 429 Too Many Requests",
+        "HTTP/1.1 429 Too Many Requests",
+        "HTTP/1.1 429 Too Many Requests",
+        "HTTP/1.1 429 Too Many Requests",
+        "HTTP/1.1 429 Too Many Requests",
+        "HTTP/1.1 429 Too Many Requests"
+      ],
+      "completed": [
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST",
+        "HTTP/1.1 400 BAD REQUEST"
+      ]
+    }
+  },
+  "shared_auth_budget": {
+    "owner_before": 200,
+    "anonymous_statuses": {
+      "404": 80
+    },
+    "owner_during_statuses": {
+      "200": 10
+    },
+    "password_work_statuses": {
+      "400": 9,
+      "429": 7
+    },
+    "owner_during_password_work": 200,
+    "owner_shelf_during": 200,
+    "owner_logout_during": 200,
+    "owner_after": 401,
+    "owner_logout_after": 401
+  },
+  "upstream_recovery": {
+    "old_ip": "172.20.0.4",
+    "new_ip": "172.20.0.240",
+    "public_attempts": [
+      504,
+      200
+    ],
+    "direct_frontend": 200,
+    "elapsed_seconds": 4.512,
+    "manual_reload": false
+  },
+  "completed": true
+}

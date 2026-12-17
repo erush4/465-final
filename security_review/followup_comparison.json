@@ -1,0 +1,36 @@
+{
+  "26016d6": {
+    "first_source": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "second_source_wrong_password": 429,
+    "surrogate_username": 500,
+    "delivery_attempts_after_resend": 0
+  },
+  "e50d0b5": {
+    "first_source": [
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "second_source_wrong_password": 401,
+    "surrogate_username": 500,
+    "delivery_attempts_after_resend": 8
+  }
+}

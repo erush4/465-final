@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Margin — Your reading life</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><a href="/" class="logo">m<span>argin.</span></a><nav><span id="account"></span><button id="admin-toggle" hidden>Admin</button><button id="logout" hidden>Sign out</button></nav></header>
+<main>
+  <section class="intro"><p class="eyebrow">YOUR PERSONAL BOOKSHELF</p><h1>Good books.<br>Room to grow.</h1><p>Keep the stories you love and the ones you’re<br class="desktop"> looking forward to, all in one place.</p><div id="stats">Your reading life, collected.</div></section>
+  <section id="auth" class="auth-panel" hidden>
+    <h2 id="auth-title">A shelf of your own.</h2>
+    <p id="auth-description">Sign in to your private bookshelf.</p>
+    <form method="post" id="login-form" class="auth-form" data-mode="login">
+      <label>Username<input name="username" autocomplete="username" required maxlength="40" autocapitalize="none" spellcheck="false"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <form method="post" id="signup-form" class="auth-form" data-mode="signup" hidden>
+      <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{2,39}" autocapitalize="none" spellcheck="false"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <button type="submit">Create account</button>
+    </form>
+    <form method="post" id="forgot-form" class="auth-form" data-mode="forgot" hidden>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label><button type="submit">Send password reset</button>
+    </form>
+    <form method="post" id="resend-form" class="auth-form" data-mode="resend" hidden>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label><button type="submit">Send verification email</button>
+    </form>
+    <form method="post" id="verify-form" class="auth-form" data-mode="verify" hidden>
+      <label>Password (12–128 characters)<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <button type="submit">Verify email and set password</button>
+    </form>
+    <form method="post" id="reset-form" class="auth-form" data-mode="reset" hidden>
+      <input type="hidden" name="username" autocomplete="username">
+      <label>New password (12–128 characters)<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label>
+      <label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label><button type="submit">Reset password</button>
+    </form>
+    <p id="auth-message" role="status"></p><p id="auth-error" role="alert"></p>
+    <div class="auth-links"><button data-auth-mode="login">Sign in</button><button data-auth-mode="signup">Create account</button><button data-auth-mode="forgot">Forgot password?</button><button data-auth-mode="resend">Resend verification</button></div>
+  </section>
+  <section class="shelf" hidden>
+    <div class="shelf-heading"><h2>The collection <span id="count">0</span></h2><button id="add">+ Add a book</button></div>
+    <div class="toolbar"><div class="filters" role="group" aria-label="Filter by reading status"><button class="active" data-filter="All">All books</button><button data-filter="Want to read">Want to read</button><button data-filter="Reading">Reading</button><button data-filter="Finished">Finished</button></div><input id="search" type="search" placeholder="Search your shelf…" aria-label="Search your shelf"></div>
+    <p id="message" role="status"></p><div id="books"></div>
+  </section>
+  <section id="admin-panel" hidden>
+    <h2>Account administration</h2><p>Manage accounts and email delivery. Private book contents stay on each user’s shelf.</p>
+    <form method="post" id="admin-confirm-form"><input id="admin-confirm-username" name="username" type="hidden" autocomplete="username"><label class="admin-confirm">Confirm your password for account changes<input id="admin-password" name="password" type="password" autocomplete="current-password" maxlength="128"></label></form>
+    <p id="admin-message" role="status"></p>
+    <div class="toolbar"><form method="post" id="admin-search-form"><label class="sr-only" for="admin-search">Search accounts</label><input id="admin-search" name="q" type="search" maxlength="100" placeholder="Username or email"><button type="submit">Search</button></form><button id="admin-refresh">Refresh</button></div>
+    <p id="admin-total"></p><div id="admin-users" class="admin-users"></div>
+    <div class="pagination"><button id="admin-prev">Previous</button><span id="admin-page"></span><button id="admin-next">Next</button></div>
+    <h3>Email delivery</h3><p id="mail-status"></p><button id="retry-mail">Retry failed deliveries</button>
+    <h3>Recent account activity</h3><p>The latest 50 events. Server operator actions are labeled separately.</p><ol id="admin-audit"></ol>
+  </section>
+  <footer>One page at a time. <span>MADE FOR THE LOVE OF READING</span></footer>
+</main>
+<dialog aria-labelledby="book-dialog-title"><form method="post" id="form"><h2 id="book-dialog-title">Make room for a story.</h2><label>Book title<input name="title" required maxlength="200" autofocus></label><label>Author<input name="author" required maxlength="200"></label><label>Reading status<select name="status"><option>Want to read</option><option>Reading</option><option>Finished</option></select></label><div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit">Add to shelf</button></div><p id="form-error" role="alert"></p></form></dialog>
+</body></html>
